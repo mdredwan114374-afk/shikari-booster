@@ -21,10 +21,14 @@
     body.bs-on .ring-orbit{animation-play-state:paused!important;opacity:.25!important;}
     body.gm-on .app-shell{box-shadow:0 0 60px rgba(255,42,0,.28),0 0 0 1px rgba(255,42,0,.5);}
     .app-shell{width:100%;max-width:448px;min-height:100dvh;background:linear-gradient(180deg,rgba(20,7,7,.96),rgba(8,8,10,.99) 28%,#070709);display:flex;flex-direction:column;position:relative;border-left:1px solid rgba(255,42,0,.16);border-right:1px solid rgba(255,42,0,.16);}
+    /* Real Round Logo */
+    .sp-logo{width:172px;height:172px;border-radius:50%;object-fit:cover;border:3px solid var(--red);box-shadow:0 0 38px rgba(255,42,0,.65);background:#000;display:block;}
+    .hd-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--red);box-shadow:0 0 14px rgba(255,42,0,.45);background:#000;flex-shrink:0;display:block;}
+    .md-logo{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--yellow);margin:0 auto 12px;display:block;box-shadow:0 0 20px rgba(255,42,0,.45);background:#000;}
     /* Splash */
     #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,rgba(255,42,0,.28),#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s,visibility .45s,transform .45s;}
     #splash.hidden{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none;}
-    .sp-wrap{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+    .sp-wrap{position:relative;width:194px;height:194px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
     .sp-ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;border-top-color:var(--red);border-right-color:var(--yellow);animation:spin 2.2s linear infinite;}
     @keyframes spin{to{transform:rotate(360deg);}}
     .sp-title{font-family:var(--fd);font-size:3rem;letter-spacing:.14em;text-shadow:0 0 22px rgba(255,42,0,.8),0 2px 0 var(--red);margin-bottom:8px;}
@@ -157,22 +161,11 @@
   </style>
 </head>
 <body>
-  <!-- Inline SVG Red-Moon Samurai Logo (Zero external files needed) -->
-  <svg width="0" height="0" style="position:absolute">
-    <symbol id="shikari-logo" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="57" fill="#050507" stroke="#FF2A00" stroke-width="4"/>
-      <circle cx="60" cy="54" r="34" fill="#FF2A00"/>
-      <path d="M16 48 Q60 12 104 48 L88 53 Q60 39 32 53 Z" fill="#0b090c" stroke="#FFCC00" stroke-width="1.5"/>
-      <path d="M40 53 Q60 72 80 53 L88 106 L32 106 Z" fill="#0b090c"/>
-      <path d="M84 96 L108 62 L112 65 L88 100 Z" fill="#FFCC00"/>
-    </symbol>
-  </svg>
-
   <!-- 1. SPLASH SCREEN -->
   <div id="splash">
     <div class="sp-wrap">
       <div class="sp-ring"></div>
-      <svg width="168" height="168"><use href="#shikari-logo"/></svg>
+      <img class="sp-logo real-logo" alt="SHIKARI Logo" />
     </div>
     <h1 class="sp-title">SHIKARI</h1>
     <p class="sp-sub">A Hunter Never Forgets The Prey</p>
@@ -182,7 +175,7 @@
   <div class="app-shell">
     <!-- HEADER -->
     <header class="top-header">
-      <svg width="40" height="40"><use href="#shikari-logo"/></svg>
+      <img class="hd-logo real-logo" alt="SHIKARI Logo" />
       <div class="brand-name">SHIKARI <span>BOOSTER</span></div>
     </header>
 
@@ -290,6 +283,7 @@
   <!-- LAUNCH MODAL -->
   <div id="l-m" class="m-bg">
     <div class="m-box">
+      <img class="md-logo real-logo" alt="SHIKARI Logo" />
       <div class="m-title" id="lm-t">LAUNCH FREE FIRE</div>
       <div class="m-desc">Booster finished — open the original official game below:</div>
       <a id="lm-play" href="https://play.google.com/store/apps/details?id=com.dts.freefireth" target="_blank" rel="noopener noreferrer" class="m-btn">Open On Google Play (Android)</a>
@@ -299,166 +293,584 @@
   </div>
 
   <script>
-    (function(){
-      const C = 2*Math.PI*90;
-      const st = {boosted:false,boosting:false,ram:78,fps:30,ping:120,pct:0,gm:false,bs:false,last:""};
-      const $ = id => document.getElementById(id);
-      const save = (k,v) => {try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-      const load = (k,f) => {try{const r=localStorage.getItem(k);return r!==null?JSON.parse(r):f;}catch(e){return f;}};
-      let tt=null;
-      const toast = m => {const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2200);};
+    (function(){const LOGO = "data:image/jpeg;base64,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"; document.querySelectorAll(".real-logo").forEach(function (el) {
+  el.src = LOGO;
+});
 
-      // Splash
-      const hideSp = () => $("splash").classList.add("hidden");
-      setTimeout(hideSp, 2000);
-      $("splash").addEventListener("click", hideSp);
+const C = 2 * Math.PI * 90;
+const S = {
+  boosted: false,
+  boosting: false,
+  ram: 78,
+  fps: 30,
+  ping: 120,
+  pct: 0,
+  gm: false,
+  bs: false,
+  lastSensi: ""
+};
 
-      // Metrics & Boost
-      const circ = $("g-circ");
-      circ.style.strokeDasharray = String(C);
-      circ.style.strokeDashoffset = String(C);
-      function rMet(){
-        $("v-ram").textContent=Math.round(st.ram)+"%";
-        $("v-fps").textContent=String(Math.round(st.fps));
-        $("v-ping").textContent=Math.round(st.ping)+"ms";
-        ["c-ram","c-fps","c-ping"].forEach(i=>$(i).classList.toggle("boosted",st.boosted));
-        $("s-ram").textContent=st.boosted?"Optimal":"Heavy";
-        $("s-fps").textContent=st.boosted?"Smooth":"Normal";
-        $("s-ping").textContent=st.boosted?"Ultra Low":"High";
-        circ.style.strokeDashoffset=String(C*(1-st.pct/100));
-        $("b-pct").textContent=String(Math.round(st.pct));
-      }
-      function rUI(){
-        $("b-pill").classList.toggle("on",st.boosted);
-        $("b-pill-t").textContent=st.boosted?"BOOSTING: ON":"BOOSTING: OFF";
-        $("t-boost").checked=st.boosted||st.boosting;
-        $("cmp").classList.toggle("vis",st.boosted);
-      }
-      let raf=null;
-      function stopB(){
-        if(raf)cancelAnimationFrame(raf);
-        st.boosting=false;st.boosted=false;st.ram=78;st.fps=30;st.ping=120;st.pct=0;
-        $("b-st").textContent="Ready To Hunt";$("b-st").className="g-st";
-        $("b-btn").disabled=false;$("b-btn").classList.remove("stop");$("b-btn").textContent="BOOST NOW";
-        rMet();rUI();rGames();toast("BOOSTING: OFF • Back to normal mode");
-      }
-      function startB(){
-        if(st.boosting)return;
-        if(raf)cancelAnimationFrame(raf);
-        st.boosting=true;st.boosted=false;st.pct=0;st.ram=78;st.fps=30;st.ping=120;
-        rMet();rUI();
-        $("b-btn").disabled=true;$("b-btn").textContent="BOOSTING...";
-        $("b-st").textContent="Cleaning 450MB Junk...";$("b-st").className="g-st run";
-        const t0=performance.now(),dur=1750;
-        function step(now){
-          const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);
-          st.pct=e*100;st.ram=78+(32-78)*e;st.fps=30+(60-30)*e;st.ping=120+(28-120)*e;
-          if(t>.35&&t<=.7)$("b-st").textContent="Freeing RAM...";
-          else if(t>.7&&t<1)$("b-st").textContent="Locking 60 FPS...";
-          rMet();
-          if(t<1)raf=requestAnimationFrame(step);
-          else{
-            st.boosting=false;st.boosted=true;st.ram=32;st.fps=60;st.ping=28;st.pct=100;
-            rMet();$("b-st").textContent="Boost Done";$("b-st").className="g-st done";
-            $("b-btn").disabled=false;$("b-btn").classList.add("stop");$("b-btn").textContent="STOP BOOST";
-            rUI();rGames();toast("BOOSTING: ON • Phone faster for Free Fire!");
-          }
-        }
-        raf=requestAnimationFrame(step);
-      }
-      $("b-btn").addEventListener("click",()=>{if(!st.boosting)st.boosted?stopB():startB();});
-      $("t-boost").addEventListener("change",e=>e.target.checked?(!st.boosted&&!st.boosting&&startB()):stopB());
+function save(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+function load(k, d) {
+  try {
+    const r = localStorage.getItem(k);
+    return r !== null ? JSON.parse(r) : d;
+  } catch (e) {
+    return d;
+  }
+}
 
-      // Modes
-      st.gm=Boolean(load("sk_gm",false));st.bs=Boolean(load("sk_bs",false));
-      function rSw(){
-        $("t-gm").checked=st.gm;$("t-bs").checked=st.bs;
-        document.body.classList.toggle("gm-on",st.gm);
-        document.body.classList.toggle("bs-on",st.bs);
-        $("d-gm").textContent=st.gm?"Game Mode ON • Turbo focus active":"OFF • Standard profile";
-        $("d-bs").textContent=st.bs?"Battery Saver ON • Power shield active":"OFF • Full visual effects";
+const $ = (id) => document.getElementById(id);
+const splash = $("splash");
+const cRam = $("c-ram"), vRam = $("v-ram"), sRam = $("s-ram");
+const cFps = $("c-fps"), vFps = $("v-fps"), sFps = $("s-fps");
+const cPing = $("c-ping"), vPing = $("v-ping"), sPing = $("s-ping");
+const gCirc = $("g-circ"), bPct = $("b-pct"), bSt = $("b-st");
+const bPill = $("b-pill"), bPillT = $("b-pill-t"), tBoost = $("t-boost"), bBtn = $("b-btn"), cmp = $("cmp");
+const tGm = $("t-gm"), dGm = $("d-gm"), tBs = $("t-bs"), dBs = $("d-bs");
+const gList = $("g-list"), openAdd = $("open-add"), addM = $("add-m"), pGrid = $("p-grid");
+const addSel = $("add-sel"), clsAdd = $("cls-add");
+const lM = $("l-m"), lmT = $("lm-t"), lmPlay = $("lm-play"), lmIos = $("lm-ios"), lmCls = $("lm-cls");
+const sForm = $("s-form"), inM = $("in-m"), sRam2 = $("s-ram2"), sRom2 = $("s-rom2");
+const sRes = $("s-res"), rDev = $("r-dev"), rSpec = $("r-spec"), cpBtn = $("cp-btn"), sList = $("s-list"), rDpi = $("r-dpi");
+const subBtn = $("sub-btn"), subThx = $("sub-thx");
+const pHome = $("p-home"), pSensi = $("p-sensi"), toastEl = $("toast");
+const tabs = document.querySelectorAll(".tab");
+
+if (gCirc) {
+  gCirc.style.strokeDasharray = String(C);
+  gCirc.style.strokeDashoffset = String(C);
+}
+
+let tTimer = null;
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  if (tTimer) clearTimeout(tTimer);
+  tTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+}
+
+// 1. Splash screen (2 seconds)
+function hideSplash() {
+  if (!splash) return;
+  splash.classList.add("hidden", "hide");
+  splash.style.opacity = "0";
+  splash.style.pointerEvents = "none";
+  setTimeout(() => { splash.style.display = "none"; }, 450);
+}
+setTimeout(hideSplash, 2000);
+if (splash) splash.addEventListener("click", hideSplash);
+
+// 2. Hunter Modes
+S.gm = Boolean(load("sk_gm", false));
+S.bs = Boolean(load("sk_bs", false));
+
+function renderModes() {
+  if (tGm) tGm.checked = S.gm;
+  if (tBs) tBs.checked = S.bs;
+  document.body.classList.toggle("gm-on", S.gm);
+  document.body.classList.toggle("bs-on", S.bs);
+  if (dGm) dGm.textContent = S.gm ? "Game Mode ON • Turbo focus active" : "OFF • Standard profile";
+  if (dBs) dBs.textContent = S.bs ? "Battery Saver ON • Power shield active" : "OFF • Full visual effects";
+}
+
+function renderMetrics() {
+  if (vRam) vRam.textContent = Math.round(S.ram) + "%";
+  if (vFps) vFps.textContent = String(Math.round(S.fps));
+  if (vPing) vPing.textContent = Math.round(S.ping) + "ms";
+
+  const on = S.boosted;
+  if (cRam) cRam.classList.toggle("boosted", on);
+  if (cFps) cFps.classList.toggle("boosted", on);
+  if (cPing) cPing.classList.toggle("boosted", on);
+
+  if (sRam) sRam.textContent = on ? "Optimal" : "Heavy";
+  if (sFps) sFps.textContent = on ? "Smooth" : "Normal";
+  if (sPing) sPing.textContent = on ? "Ultra Low" : "High";
+
+  if (gCirc) gCirc.style.strokeDashoffset = String(C * (1 - S.pct / 100));
+  if (bPct) bPct.textContent = String(Math.round(S.pct));
+}
+
+function updateBoostUI() {
+  const on = S.boosted;
+  if (bPill) bPill.classList.toggle("on", on);
+  if (bPill) bPill.classList.toggle("is-on", on);
+  if (bPillT) {
+    bPillT.textContent = on ? "BOOSTING: ON" : "BOOSTING: OFF";
+    bPillT.style.color = on ? "#00E676" : "#9D96A3";
+  }
+  if (tBoost) tBoost.checked = on || S.boosting;
+  if (cmp) {
+    cmp.classList.toggle("vis", on);
+    cmp.style.display = on ? "block" : "none";
+  }
+}
+
+renderModes();
+renderMetrics();
+updateBoostUI();
+
+// 3. BOOSTING ON/OFF + Animation
+let rafId = null;
+
+function stopBoost() {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  S.boosting = false;
+  S.boosted = false;
+  S.ram = 78;
+  S.fps = 30;
+  S.ping = 120;
+  S.pct = 0;
+
+  if (bSt) {
+    bSt.textContent = "Ready To Hunt";
+    bSt.className = "gauge-state";
+  }
+  if (bBtn) {
+    bBtn.disabled = false;
+    bBtn.classList.remove("done", "stop", "stop-state");
+    bBtn.textContent = "BOOST NOW";
+  }
+  renderMetrics();
+  updateBoostUI();
+  renderGames();
+  toast("BOOSTING: OFF • Back to normal mode");
+}
+
+function startBoost() {
+  if (S.boosting) return;
+  if (rafId) cancelAnimationFrame(rafId);
+
+  S.boosting = true;
+  S.boosted = false;
+  S.ram = 78;
+  S.fps = 30;
+  S.ping = 120;
+  S.pct = 0;
+
+  renderMetrics();
+  updateBoostUI();
+
+  if (bBtn) {
+    bBtn.disabled = true;
+    bBtn.classList.remove("done", "stop", "stop-state");
+    bBtn.textContent = "BOOSTING...";
+  }
+  if (bSt) {
+    bSt.textContent = "Cleaning 450MB Junk...";
+    bSt.className = "gauge-state running";
+  }
+
+  const dur = 1750;
+  const t0 = performance.now();
+
+  function tick(now) {
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 3);
+    S.pct = e * 100;
+    S.ram = 78 + (32 - 78) * e;
+    S.fps = 30 + (60 - 30) * e;
+    S.ping = 120 + (28 - 120) * e;
+
+    if (bSt) {
+      if (t < 0.35) bSt.textContent = "Cleaning 450MB Junk...";
+      else if (t < 0.7) bSt.textContent = "Freeing RAM...";
+      else if (t < 1) bSt.textContent = "Locking 60 FPS...";
+    }
+
+    renderMetrics();
+
+    if (t < 1) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+      S.boosting = false;
+      S.boosted = true;
+      S.ram = 32;
+      S.fps = 60;
+      S.ping = 28;
+      S.pct = 100;
+      renderMetrics();
+      if (bSt) {
+        bSt.textContent = "Boost Done";
+        bSt.className = "gauge-state done";
       }
-      $("t-gm").addEventListener("change",e=>{st.gm=e.target.checked;save("sk_gm",st.gm);rSw();toast(st.gm?"Game Mode ON":"Game Mode OFF");});
-      $("t-bs").addEventListener("change",e=>{st.bs=e.target.checked;save("sk_bs",st.bs);rSw();toast(st.bs?"Battery Saver ON":"Battery Saver OFF");});
-      rSw();rMet();rUI();
-
-      // Tabs
-      document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
-        const t=b.getAttribute("data-t");
-        document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-        $("p-home").classList.toggle("active",t==="home");
-        $("p-sensi").classList.toggle("active",t==="sensi");
-        window.scrollTo({top:0,behavior:"smooth"});
-      }));
-
-      // Free Fire & Free Fire MAX only
-      const FF_I='<svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#140c09" stroke="#FF2A00" stroke-width="2.5"/><path d="M35 12c2 7-2 11-4 15 4-2 7-5 8-9 5 6 7 13 4 21-2 6-8 11-15 11-8 0-14-6-14-14 0-7 4-13 10-18 1 4 3 6 5 7-1-5 1-10 6-13z" fill="#FFCC00"/><text x="32" y="54" text-anchor="middle" fill="#fff" font-family="Impact,sans-serif" font-size="14">FF</text></svg>';
-      const FM_I='<svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#230b06" stroke="#FFCC00" stroke-width="2.5"/><path d="M33 11c2 7-1 11-3 15 4-2 6-5 7-9 5 6 7 12 4 20-2 5-7 9-14 9-7 0-13-5-13-13 0-6 4-12 9-16 1 3 3 5 5 6-1-5 1-9 5-12z" fill="#FF2A00"/><text x="32" y="54" text-anchor="middle" fill="#FFCC00" font-family="Impact,sans-serif" font-size="13">MAX</text></svg>';
-      const GAMES=[
-        {id:"ff",name:"Free Fire: Winterlands",pkg:"com.dts.freefireth",svg:FF_I,play:"https://play.google.com/store/apps/details?id=com.dts.freefireth",ios:"https://apps.apple.com/app/id1300146617"},
-        {id:"ffmax",name:"Free Fire MAX",pkg:"com.dts.freefiremax",svg:FM_I,play:"https://play.google.com/store/apps/details?id=com.dts.freefiremax",ios:"https://apps.apple.com/app/id1480516829"}
-      ];
-      let gSaved=load("sk_games",[]).filter(g=>g.pkg==="com.dts.freefireth"||g.pkg==="com.dts.freefiremax");
-      let picked=new Set();
-      function rGames(){
-        const l=$("g-list");
-        if(!gSaved.length){l.innerHTML='<div class="g-empty">No game added yet. Tap <strong>+ ADD GAME</strong> below.</div>';return;}
-        l.innerHTML=gSaved.map(g=>{
-          const p=GAMES.find(x=>x.pkg===g.pkg)||GAMES[0];
-          return '<div class="g-card"><div class="g-left">'+p.svg+'<div style="min-width:0;"><div class="g-name">'+p.name+'</div><div class="g-sub">'+(st.boosted?"Boost Done • Ready":"Tap BOOST NOW first")+'</div></div></div><div class="g-act"><button type="button" class="play-btn" data-p="'+p.id+'">PLAY</button><button type="button" class="del-btn" data-d="'+p.id+'">×</button></div></div>';
-        }).join("");
-        l.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{gSaved=gSaved.filter(x=>x.id!==b.getAttribute("data-d"));save("sk_games",gSaved);rGames();toast("Game removed");}));
-        l.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
-          const g=GAMES.find(x=>x.id===b.getAttribute("data-p"));if(!g)return;
-          if(!st.boosted){toast("Tap BOOST NOW first!");$("b-btn").scrollIntoView({behavior:"smooth",block:"center"});$("b-btn").classList.remove("pulse");void $("b-btn").offsetWidth;$("b-btn").classList.add("pulse");return;}
-          const ua=navigator.userAgent||"";
-          if(/Android/i.test(ua)){window.location.href="intent://#Intent;package="+g.pkg+";action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url="+encodeURIComponent(g.play)+";end";return;}
-          if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){window.location.href=g.ios;return;}
-          $("lm-t").textContent="LAUNCH "+g.name.toUpperCase();$("lm-play").href=g.play;$("lm-ios").href=g.ios;$("l-m").classList.add("open");
-        }));
+      if (bBtn) {
+        bBtn.disabled = false;
+        bBtn.classList.add("stop", "stop-state");
+        bBtn.textContent = "STOP BOOST";
       }
-      function rPick(){
-        $("p-grid").innerHTML=GAMES.map(g=>{
-          const al=gSaved.some(x=>x.pkg===g.pkg),ck=picked.has(g.id);
-          return '<label class="p-row'+(ck?" chk":"")+'"><div style="display:flex;align-items:center;gap:10px;">'+g.svg+'<div><div style="font-size:.86rem;font-weight:700;">'+g.name+'</div><div style="font-size:.66rem;color:#9D96A3;">Official Garena App</div></div></div>'+(al?'<span class="tag">Added</span>':'<input type="checkbox" class="p-cb" data-i="'+g.id+'"'+(ck?" checked":"")+'/>')+'</label>';
-        }).join("");
-        $("p-grid").querySelectorAll(".p-cb").forEach(cb=>cb.addEventListener("change",()=>{
-          const id=cb.getAttribute("data-i");cb.checked?picked.add(id):picked.delete(id);
-          $("add-sel").textContent="ADD SELECTED ("+picked.size+")";$("add-sel").disabled=picked.size===0;$("add-sel").style.opacity=picked.size===0?".55":"1";rPick();
-        }));
+      updateBoostUI();
+      renderGames();
+      toast("BOOSTING: ON • Your phone is now faster for Free Fire!");
+    }
+  }
+
+  rafId = requestAnimationFrame(tick);
+}
+
+if (bBtn) {
+  bBtn.addEventListener("click", () => {
+    if (S.boosting) return;
+    if (S.boosted) stopBoost();
+    else startBoost();
+  });
+}
+if (tBoost) {
+  tBoost.addEventListener("change", () => {
+    if (tBoost.checked) {
+      if (!S.boosted && !S.boosting) startBoost();
+    } else {
+      stopBoost();
+    }
+  });
+}
+if (tGm) {
+  tGm.addEventListener("change", () => {
+    S.gm = tGm.checked;
+    save("sk_gm", S.gm);
+    renderModes();
+    toast(S.gm ? "Game Mode ON" : "Game Mode OFF");
+  });
+}
+if (tBs) {
+  tBs.addEventListener("change", () => {
+    S.bs = tBs.checked;
+    save("sk_bs", S.bs);
+    renderModes();
+    toast(S.bs ? "Battery Saver ON" : "Battery Saver OFF");
+  });
+}
+
+// 4. Official Games ONLY: Free Fire & Free Fire MAX
+const FF_SVG =
+  '<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">' +
+  '<rect width="64" height="64" rx="14" fill="#140c0a" stroke="#FF2A00" stroke-width="2.5"/>' +
+  '<path d="M35 12c2 7-2 11-4 15 4-2 7-5 8-9 5 6 7 13 4 21-2 6-8 11-15 11-8 0-14-6-14-14 0-7 4-13 10-18 1 4 3 6 5 7-1-5 1-10 6-13z" fill="#FFCC00"/>' +
+  '<text x="32" y="54" text-anchor="middle" fill="#fff" font-family="Impact,Arial Narrow,sans-serif" font-size="14" letter-spacing="1.5">FF</text></svg>';
+
+const MAX_SVG =
+  '<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">' +
+  '<rect width="64" height="64" rx="14" fill="#210906" stroke="#FFCC00" stroke-width="2.5"/>' +
+  '<path d="M33 11c2 7-1 11-3 15 4-2 6-5 7-9 5 6 7 12 4 20-2 5-7 9-14 9-7 0-13-5-13-13 0-6 4-12 9-16 1 3 3 5 5 6-1-5 1-9 5-12z" fill="#FF2A00"/>' +
+  '<text x="32" y="54" text-anchor="middle" fill="#FFCC00" font-family="Impact,Arial Narrow,sans-serif" font-size="13" letter-spacing="1.2">MAX</text></svg>';
+
+const GAMES = [
+  {
+    id: "ff",
+    name: "Free Fire: Winterlands",
+    cat: "GARENA INTERNATIONAL I • Official",
+    svg: FF_SVG,
+    pkg: "com.dts.freefireth",
+    play: "https://play.google.com/store/apps/details?id=com.dts.freefireth",
+    ios: "https://apps.apple.com/app/id1300146617"
+  },
+  {
+    id: "ffmax",
+    name: "Free Fire MAX",
+    cat: "GARENA INTERNATIONAL I • Official",
+    svg: MAX_SVG,
+    pkg: "com.dts.freefiremax",
+    play: "https://play.google.com/store/apps/details?id=com.dts.freefiremax",
+    ios: "https://apps.apple.com/app/id1480516829"
+  }
+];
+
+let rawG = load("sk_games", []);
+let myGames = Array.isArray(rawG)
+  ? rawG.filter((g) => g.pkg === "com.dts.freefireth" || g.pkg === "com.dts.freefiremax")
+  : [];
+let picked = new Set();
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function updateAddBtn() {
+  if (!addSel) return;
+  addSel.textContent = "ADD SELECTED (" + picked.size + ")";
+  addSel.disabled = picked.size === 0;
+  addSel.style.opacity = picked.size === 0 ? "0.55" : "1";
+}
+
+function renderPresets() {
+  if (!pGrid) return;
+  pGrid.innerHTML = GAMES.map((g) => {
+    const added = myGames.some((x) => x.pkg === g.pkg);
+    const chk = picked.has(g.id);
+    return (
+      '<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:12px;border:1px solid ' +
+      (chk ? "#FF2A00" : "#2f2a33") + ';background:#16131a;cursor:pointer;margin-bottom:8px;">' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+      '<span style="width:40px;height:40px;display:inline-flex;flex-shrink:0;">' + g.svg + '</span>' +
+      '<div><div style="font-weight:700;font-size:14px;color:#fff;">' + esc(g.name) + '</div>' +
+      '<div style="font-size:11px;color:#9d96a3;">' + esc(g.cat) + '</div></div></div>' +
+      (added
+        ? '<span style="font-size:11px;color:#00E676;font-weight:700;">Added</span>'
+        : '<input type="checkbox" class="p-cb" data-id="' + g.id + '"' + (chk ? " checked" : "") + ' style="width:18px;height:18px;accent-color:#FF2A00;">') +
+      '</label>'
+    );
+  }).join("");
+
+  pGrid.querySelectorAll(".p-cb").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const id = cb.getAttribute("data-id");
+      if (cb.checked) picked.add(id);
+      else picked.delete(id);
+      updateAddBtn();
+      renderPresets();
+    });
+  });
+}
+
+function renderGames() {
+  if (!gList) return;
+  if (myGames.length === 0) {
+    gList.innerHTML =
+      '<div style="text-align:center;color:#9d96a3;font-size:13px;padding:16px 10px;">No game added yet. Tap <strong>+ ADD GAME</strong> to add Free Fire or Free Fire MAX.</div>';
+    return;
+  }
+  gList.innerHTML = myGames.map((g) => {
+    const p = GAMES.find((x) => x.pkg === g.pkg) || GAMES[0];
+    return (
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:14px;border:1px solid #2b2530;background:#141118;margin-bottom:8px;">' +
+      '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+      '<span style="width:42px;height:42px;display:inline-flex;flex-shrink:0;">' + p.svg + '</span>' +
+      '<div style="min-width:0;"><div style="font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(p.name) + '</div>' +
+      '<div style="font-size:11px;color:' + (S.boosted ? "#00E676" : "#9d96a3") + ';">' + (S.boosted ? "Boost Done • Ready to launch" : "Tap BOOST NOW before playing") + '</div></div></div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+      '<button type="button" data-play="' + g.id + '" style="background:linear-gradient(135deg,#FF2A00,#ff5500);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;">PLAY</button>' +
+      '<button type="button" data-del="' + g.id + '" aria-label="Delete" style="background:#231e28;color:#ccc;border:1px solid #352e3b;border-radius:10px;width:32px;height:32px;font-size:16px;cursor:pointer;">×</button>' +
+      '</div></div>'
+    );
+  }).join("");
+
+  gList.querySelectorAll("[data-del]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-del");
+      myGames = myGames.filter((x) => x.id !== id);
+      save("sk_games", myGames);
+      renderGames();
+      toast("Game removed");
+    });
+  });
+
+  gList.querySelectorAll("[data-play]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-play");
+      const g = myGames.find((x) => x.id === id);
+      if (g) launchGame(g);
+    });
+  });
+}
+
+function launchGame(g) {
+  if (!S.boosted) {
+    toast("Tap BOOST NOW first before playing " + g.name + "!");
+    if (bBtn) bBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isAndroid) {
+    window.location.href =
+      "intent://#Intent;package=" + g.pkg +
+      ";action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER" +
+      ";S.browser_fallback_url=" + encodeURIComponent(g.play) + ";end";
+    toast("Opening " + g.name + "...");
+    return;
+  }
+  if (isIOS) {
+    window.location.href = g.ios;
+    toast("Opening " + g.name + " on App Store...");
+    return;
+  }
+  if (lmT) lmT.textContent = "LAUNCH " + g.name.toUpperCase();
+  if (lmPlay) lmPlay.href = g.play;
+  if (lmIos) lmIos.href = g.ios;
+  if (lM) lM.classList.add("open");
+}
+
+if (openAdd) {
+  openAdd.addEventListener("click", () => {
+    picked.clear();
+    updateAddBtn();
+    renderPresets();
+    if (addM) addM.classList.add("open");
+  });
+}
+if (clsAdd) clsAdd.addEventListener("click", () => { if (addM) addM.classList.remove("open"); });
+if (addM) addM.addEventListener("click", (e) => { if (e.target === addM) addM.classList.remove("open"); });
+
+if (addSel) {
+  addSel.addEventListener("click", () => {
+    if (picked.size === 0) return;
+    picked.forEach((id) => {
+      const p = GAMES.find((x) => x.id === id);
+      if (p && !myGames.some((x) => x.pkg === p.pkg)) {
+        myGames.push({ id: p.id, name: p.name, pkg: p.pkg, play: p.play, ios: p.ios });
       }
-      $("open-add").addEventListener("click",()=>{picked.clear();$("add-sel").textContent="ADD SELECTED (0)";$("add-sel").disabled=true;$("add-sel").style.opacity=".55";rPick();$("add-m").classList.add("open");});
-      $("cls-add").addEventListener("click",()=>$("add-m").classList.remove("open"));
-      $("add-sel").addEventListener("click",()=>{picked.forEach(id=>{const g=GAMES.find(x=>x.id===id);if(g&&!gSaved.some(s=>s.pkg===g.pkg))gSaved.push({id:g.id,pkg:g.pkg});});save("sk_games",gSaved);rGames();$("add-m").classList.remove("open");toast("Added!");});
-      $("lm-cls").addEventListener("click",()=>$("l-m").classList.remove("open"));
-      rGames();
+    });
+    picked.clear();
+    updateAddBtn();
+    save("sk_games", myGames);
+    renderGames();
+    if (addM) addM.classList.remove("open");
+    toast("Added to Launch Game!");
+  });
+}
 
-      // Sensi Finder
-      const RG={4:{g:[138,158],rd:[118,140],x2:[104,124],x4:[88,110],sn:[52,74],fl:[78,102],dpi:[420,480]},6:{g:[158,176],rd:[138,158],x2:[122,144],x4:[108,130],sn:[70,92],fl:[100,126],dpi:[490,560]},8:{g:[174,192],rd:[156,176],x2:[142,164],x4:[128,150],sn:[88,112],fl:[124,150],dpi:[560,650]},12:{g:[188,200],rd:[174,194],x2:[160,184],x4:[148,172],sn:[104,132],fl:[146,174],dpi:[660,780]}};
-      const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-      $("s-form").addEventListener("submit",e=>{
-        e.preventDefault();
-        const mod=$("in-m").value.trim()||"Custom Device",ram=Number($("s-ram2").value)||8,rom=Number($("s-rom2").value)||128;
-        const r=RG[ram]||RG[8],b=rom===256?4:rom===128?2:0,cl=v=>Math.min(200,Math.max(1,v));
-        const it=[["General",cl(ri(r.g[0],r.g[1])+b)],["Red Dot",cl(ri(r.rd[0],r.rd[1])+b)],["2X Scope",cl(ri(r.x2[0],r.x2[1])+b)],["4X Scope",cl(ri(r.x4[0],r.x4[1])+b)],["Sniper Scope",cl(ri(r.sn[0],r.sn[1])+Math.round(b/2))],["Free Look",cl(ri(r.fl[0],r.fl[1])+b)]];
-        const dpi=Math.round((ri(r.dpi[0],r.dpi[1])+(rom===256?20:rom===128?10:0))/5)*5;
-        $("r-dev").textContent=mod;$("r-spec").textContent=ram+"GB RAM • "+rom+"GB ROM";$("r-dpi").textContent=String(dpi);
-        $("s-list").innerHTML=it.map(x=>'<div class="s-row"><div class="s-top"><span>'+x[0]+'</span><span class="s-val">'+x[1]+'</span></div><div class="s-trk"><div class="s-fill" data-p="'+Math.round(x[1]/2)+'"></div></div></div>').join("");
-        st.last="SHIKARI SENSI ("+mod+" | "+ram+"GB/"+rom+"GB)\n"+it.map(i=>i[0]+": "+i[1]).join("\n")+"\nDPI: "+dpi;
-        $("s-res").classList.add("vis");
-        requestAnimationFrame(()=>requestAnimationFrame(()=>$("s-list").querySelectorAll(".s-fill").forEach(el=>el.style.width=el.getAttribute("data-p")+"%")));
-        toast("New Sensi generated!");
-      });
-      $("cp-btn").addEventListener("click",()=>{
-        if(!st.last)return;const ok=()=>toast("Sensi copied!");
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(st.last).then(ok,fb);else fb();
-        function fb(){const t=document.createElement("textarea");t.value=st.last;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(t);}
-      });
+if (lmCls) lmCls.addEventListener("click", () => { if (lM) lM.classList.remove("open"); });
+if (lM) lM.addEventListener("click", (e) => { if (e.target === lM) lM.classList.remove("open"); });
 
-      // Persistent Subscribe (sub_confirmation=1)
-      const SK="sk_sub_done",showThx=()=>{$("sub-btn").style.display="none";$("sub-thx").classList.add("vis");document.querySelector(".content-area").style.paddingBottom="112px";};
-      if(load(SK,false))showThx();
-      else $("sub-btn").addEventListener("click",()=>{save(SK,true);$("sub-btn").classList.add("done");$("sub-btn").textContent="SUBSCRIBED ✓";toast("SUBSCRIBED ✓ Thank you!");setTimeout(showThx,2000);});
+renderGames();
+
+// 5. Bottom Tabs (Home | Sensi)
+tabs.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const t = btn.getAttribute("data-t");
+    tabs.forEach((b) => b.classList.toggle("active", b.getAttribute("data-t") === t));
+    if (pHome) pHome.classList.toggle("active", t === "home");
+    if (pSensi) pSensi.classList.toggle("active", t === "sensi");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// 6. SENSI FINDER (Random every click, scaled by RAM & ROM)
+const RANGES = {
+  4:  { gen: [138, 158], rd: [118, 140], x2: [104, 124], x4: [88, 110],  sn: [52, 74],   fl: [78, 102],  dpi: [420, 480] },
+  6:  { gen: [158, 176], rd: [138, 158], x2: [122, 144], x4: [108, 130], sn: [70, 92],   fl: [100, 126], dpi: [490, 560] },
+  8:  { gen: [174, 192], rd: [156, 176], x2: [142, 164], x4: [128, 150], sn: [88, 112],  fl: [124, 150], dpi: [560, 650] },
+  12: { gen: [188, 200], rd: [174, 194], x2: [160, 184], x4: [148, 172], sn: [104, 132], fl: [146, 174], dpi: [660, 780] }
+};
+const RBONUS = { 64: 0, 128: 2, 256: 4 };
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+let lastKey = "";
+
+if (sForm) {
+  sForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const model = (inM && inM.value.trim()) || "Custom Hunter Device";
+    const ram = Number(sRam2 && sRam2.value) || 8;
+    const rom = Number(sRom2 && sRom2.value) || 128;
+    const r = RANGES[ram] || RANGES[8];
+    const b = RBONUS[rom] || 0;
+    const cl = (v) => Math.min(200, Math.max(1, v));
+
+    let gen, rd, s2, s4, sn, fl, dpi, key, tries = 0;
+    do {
+      gen = cl(ri(r.gen[0], r.gen[1]) + b);
+      rd  = cl(ri(r.rd[0], r.rd[1]) + b);
+      s2  = cl(ri(r.x2[0], r.x2[1]) + b);
+      s4  = cl(ri(r.x4[0], r.x4[1]) + b);
+      sn  = cl(ri(r.sn[0], r.sn[1]) + Math.round(b / 2));
+      fl  = cl(ri(r.fl[0], r.fl[1]) + b);
+      dpi = Math.round((ri(r.dpi[0], r.dpi[1]) + (rom === 256 ? 20 : rom === 128 ? 10 : 0)) / 5) * 5;
+      key = [gen, rd, s2, s4, sn, fl, dpi].join("-");
+      tries++;
+    } while (key === lastKey && tries < 5);
+    lastKey = key;
+
+    const items = [
+      ["General", gen], ["Red Dot", rd], ["2X Scope", s2],
+      ["4X Scope", s4], ["Sniper Scope", sn], ["Free Look", fl]
+    ];
+
+    if (rDev) rDev.textContent = model;
+    if (rSpec) rSpec.textContent = ram + "GB RAM • " + rom + "GB ROM";
+    if (rDpi) rDpi.textContent = String(dpi);
+
+    if (sList) {
+      sList.innerHTML = items.map((it) => {
+        const pct = Math.round((it[1] / 200) * 100);
+        return (
+          '<div style="margin-bottom:10px;">' +
+          '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">' +
+          '<span style="color:#d6d0dc;">' + it[0] + '</span>' +
+          '<strong style="color:#FFCC00;">' + it[1] + '</strong></div>' +
+          '<div style="height:8px;border-radius:99px;background:#26202c;overflow:hidden;">' +
+          '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#FF2A00,#FFCC00);border-radius:99px;transition:width .4s ease;"></div>' +
+          '</div></div>'
+        );
+      }).join("");
+    }
+
+    S.lastSensi =
+      "SHIKARI SENSI (" + model + " | " + ram + "GB/" + rom + "GB)\n" +
+      items.map((x) => x[0] + ": " + x[1]).join("\n") +
+      "\nDPI: " + dpi;
+
+    if (sRes) {
+      sRes.classList.add("vis", "visible");
+      sRes.style.display = "block";
+    }
+    toast("New Sensi generated for " + model + "!");
+  });
+}
+
+if (cpBtn) {
+  cpBtn.addEventListener("click", () => {
+    if (!S.lastSensi) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(S.lastSensi).then(
+        () => toast("Sensi copied!"),
+        () => fallbackCopy(S.lastSensi)
+      );
+    } else {
+      fallbackCopy(S.lastSensi);
+    }
+  });
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    toast("Sensi copied!");
+  } catch (e) {
+    toast("Copy unavailable");
+  }
+  document.body.removeChild(ta);
+}
+
+// 7. SUBSCRIBE TO SHIKARI (sub_confirmation=1 + persistent hide)
+const SUB_KEY = "sk_sub_done";
+function showThanks() {
+  if (subBtn) {
+    subBtn.classList.add("done");
+    subBtn.style.display = "none";
+  }
+  if (subThx) {
+    subThx.classList.add("vis", "visible");
+    subThx.style.display = "block";
+  }
+}
+
+if (load(SUB_KEY, false)) {
+  showThanks();
+} else if (subBtn) {
+  subBtn.addEventListener("click", () => {
+    save(SUB_KEY, true);
+    subBtn.textContent = "SUBSCRIBED ✓";
+    subBtn.style.background = "#00C853";
+    toast("SUBSCRIBED ✓ Thank you!");
+    setTimeout(showThanks, 2000);
+  });
+}
     })();
   </script>
 </body>
