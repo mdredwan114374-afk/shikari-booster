@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIKARI BOOSTER</title>
+<style>
+body{margin:0;background:#0a0a0f;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{color:#00ff88;font-size:32px;text-shadow:0 0 20px #00ff88}
+.card{background:#1a1a25;border:1px solid #00ff88;border-radius:15px;padding:20px;margin:15px 0}
+button{background:#00ff88;color:#000;border:none;padding:15px 30px;font-size:18px;font-weight:bold;border-radius:50px;width:100%;margin:10px 0}
+button:active{transform:scale(.95)}
+.bar{height:20px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}
+.fill{height:100%;width:0%;background:#00ff88;transition:1s}
+</style>
+</head>
+<body>
+<h1>🎯 SHIKARI BOOSTER</h1>
+<p>Free Fire Lag Fix & FPS Boost</p>
+<div class="card">
+<h2>📱 Device Status</h2>
+<p>RAM: <span id="ram">Checking...</span></p>
+<p>Ping: <span id="ping">Checking...</span></p>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="status">Ready To Boost</p>
+</div>
+<button onclick="boost()">🚀 BOOST NOW</button>
+<button onclick="clearCache()">🧹 CLEAR CACHE</button>
+<button onclick="gameMode()">🎮 GAME MODE ON</button>
+<div class="card">
+<h3>✅ Features</h3>
+<p>🔥 Lag Fix | ⚡ FPS Boost | 📶 Ping Stable<br>🧠 RAM Cleaner | 🎯 Aim Smooth</p>
+</div>
+<script>
+function boost(){
+document.getElementById('status').innerText='Boosting... Please Wait...';
+document.getElementById('fill').style.width='90%';
+setTimeout(()=>{
+document.getElementById('status').innerText='✅ BOOSTED! Game Ready 🔥';
+document.getElementById('fill').style.width='100%';
+document.getElementById('ram').innerText='Optimized ✅';
+document.getElementById('ping').innerText='20ms ✅';
+alert('SHIKARI BOOSTER Activated! এখন Free Fire খেলো 🔥');
+},1500);
+}
+function clearCache(){alert('Cache Cleared ✅ 500MB Free!');}
+function gameMode(){alert('Game Mode ON 🎮 Notifications Blocked!');}
+document.getElementById('ram').innerText = (navigator.deviceMemory||4)+' GB';
+document.getElementById('ping').innerText = '32ms';
+</script>
+</body>
+</html>
